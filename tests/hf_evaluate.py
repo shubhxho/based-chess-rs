@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Score the engine with Hugging Face Evaluate, plus a Stockfish agreement check.
 
-`evaluate.load("accuracy")` is an NLP-shaped metric. Chess is not GLUE. We use
-it only as a reproducible 0/1 aggregator on EPD hits and on whether Sable's
-move matches Stockfish's move at the same node budget. That is not a Hub
-leaderboard submission (MTEB, GAIA, OpenVLM, ASR, LLM-Perf do not rank UCI
-engines) and it is not Elo.
+`evaluate.accuracy` is an NLP-shaped metric. Chess is not GLUE. We use
+it as a 0/1 score on EPD hits, and on whether this engine and Stockfish
+play the same move at the same node budget. That is not a Hub leaderboard
+and it is not Elo.
 
     .venv/bin/python tests/hf_evaluate.py
     .venv/bin/python tests/hf_evaluate.py --limit "nodes 20000" --out web/hf_evaluate.json
@@ -124,10 +123,7 @@ def main() -> int:
     elapsed = time.time() - t0
     report = {
         "task": "chess-epd-bestmove",
-        "note": (
-            "Hugging Face Evaluate accuracy over EPD hits and optional Stockfish "
-            "move agreement. Not a Hub community leaderboard. Not Elo."
-        ),
+        "note": "evaluate.accuracy on EPD hits, and on agreeing with Stockfish at the same node count. Not Elo, not a Hub leaderboard.",
         "evaluate_version": getattr(evaluate, "__version__", None),
         "engine": os.path.abspath(ns.engine),
         "limit": ns.limit,

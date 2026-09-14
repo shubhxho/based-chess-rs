@@ -303,8 +303,8 @@ pub fn run() -> ! {
         match cmd {
             b"uci" => {
                 let ver = env!("CARGO_PKG_VERSION");
-                out.s(b"id name Sable ").s(ver.as_bytes()).nl();
-                out.s(b"id author shubh (based-chess-rs, no_std neural eval)").nl();
+                out.s(b"id name Neutron-o1 ").s(ver.as_bytes()).nl();
+                out.s(b"id author shubh").nl();
                 out.s(b"option name Hash type spin default 64 min 1 max 4096").nl();
                 out.s(b"option name Threads type spin default 1 min 1 max 8").nl();
                 out.s(b"option name Move Overhead type spin default 25 min 0 max 5000").nl();

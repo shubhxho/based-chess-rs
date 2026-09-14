@@ -54,7 +54,7 @@ ident: list[str] = []
 
 
 def parse_ident(lines: list[str]) -> dict:
-    out: dict = {"name": "Sable", "version": "?", "author": "?", "raw": lines}
+    out: dict = {"name": "Neutron-o1", "version": "?", "author": "?", "raw": lines}
     for line in lines:
         if line.startswith("name "):
             full = line[5:].strip()

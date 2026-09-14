@@ -630,22 +630,20 @@ every correctness claim below is checked against something I didn't write.
 
 ## Position suites
 
-The table above is perft: the tree size is known, so a miss is a bug. Positions
-where someone named a best move are a different kind of check.
-`tests/epd_eval.py` feeds the engine EPD (`bm` / `am` / `dm`) and counts whether
-search's `bestmove` matches. That is a tactical or strategic hit-rate, not Elo.
-A suite can look impressive while the engine still loses games, and the reverse.
+Perft has a right answer. These don't, not really. Someone wrote `bm Re8` on a
+position and `tests/epd_eval.py` checks whether the search plays it. I keep two
+small files in the repo, `tests/suites/classic.epd` and `strategic.epd`. A high
+score here can still lose games, and a miss is often just a different decent
+move.
 
-Two small files ship in the repo: `tests/suites/classic.epd` and
-`tests/suites/strategic.epd`. Wider public suites (mate checks, other engines'
-test sets) are not vendored; their licenses vary, and some of the well-known
-trees are GPL. `tests/run_world_evals.sh` runs the bundled files; `FETCH=1`
-downloads those remote caches into `tests/suites/cache/` and scores them too.
+Bigger public suites (WAC, BT2630, and the rest) stay out of git. Licenses are
+a mess, and some of the famous ones are GPL. `FETCH=1 bash tests/run_world_evals.sh`
+drops them in `tests/suites/cache/` and scores them. The last run lives in
+`web/evals_last.json`, which `publish_hf.py` puts on the Hub next to the net.
 
-`publish_hf.py` will upload `evals_last.json` (and the bundled suites) to the
-Hugging Face model repo if the files exist. Nothing here talks to CCRL,
-Chess.com, or Lichess. Those are other people's lists; you cannot submit a
-rating from this repository automatically, and this project has not.
+That is still not a CCRL number, and this repo has never submitted one. Chess.com
+and Lichess are the same story: other people's lists, not an upload button I can
+press from here.
 
 `bench 13` is bit-identical run to run, which makes it a proper refactoring
 guard. When I removed a redundant legality check on the transposition move, the

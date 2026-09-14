@@ -1,0 +1,43 @@
+{
+  "engine": "Neutron-o1 1.2.0",
+  "binary": "sable",
+  "author": "shubh",
+  "generated_at": "2026-09-14T07:46:35Z",
+  "note": "These are move hit-rates, not Elo. The 2800 figure in the README is a Stockfish UCI_Elo crossover from a different harness.",
+  "bundled_epd": {
+    "classic": {
+      "solved": 30,
+      "total": 35,
+      "pct": 85.7,
+      "limit": "nodes 25000"
+    },
+    "strategic": {
+      "solved": 14,
+      "total": 18,
+      "pct": 77.8,
+      "limit": "nodes 25000"
+    },
+    "together": {
+      "solved": 44,
+      "total": 53,
+      "pct": 83.0
+    }
+  },
+  "hf_evaluate": {
+    "library": "0.4.6",
+    "metric": "accuracy",
+    "limit": "nodes 20000",
+    "epd_accuracy": 0.8113207547169812,
+    "epd_solved": "43/53",
+    "stockfish_agree": 0.7735849056603774,
+    "stockfish_agree_n": "41/53",
+    "stockfish": "Stockfish 19"
+  },
+  "cached_public_suites_20k_nodes": {
+    "wacnew": "181/296",
+    "bt2630": "7/30",
+    "eet": "21/98",
+    "arasan2026": "17/198",
+    "source": "web/evals_last.json from the FETCH=1 run"
+  }
+}

@@ -1,4 +1,4 @@
-//! Sable — a UCI chess engine.
+//! Neutron-o1 (binary: sable) — a UCI chess engine.
 //!
 //! `no_std`, no allocator, no third-party crates. Kernel access is by raw
 //! `svc` trap; libSystem is linked only to satisfy the Mach-O entry stub.

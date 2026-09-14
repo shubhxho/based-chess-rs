@@ -304,18 +304,16 @@ rather than rating it, and it is not a CCRL or FIDE number.
 
 ### Position suites
 
-Hit-rate on EPD is not a rating. `tests/epd_eval.py` asks the engine for a
-`bestmove` in positions tagged `bm` / `am` / `dm`. The bundled
-`tests/suites/classic.epd` and `tests/suites/strategic.epd` are small enough to
-run locally; `tests/run_world_evals.sh` with `FETCH=1` pulls extra public
-suites into a gitignored cache because their licenses are not all MIT.
+EPD hit-rate is not a rating. `tests/epd_eval.py` asks for a `bestmove` on
+positions tagged `bm` / `am` / `dm`. `classic.epd` and `strategic.epd` are small
+enough to run on a laptop. `FETCH=1 bash tests/run_world_evals.sh` pulls extra
+public suites into a gitignored cache (licenses vary).
 
-`publish_hf.py` can put the last `evals_last.json` on this Hub repo. It cannot
-upload a result to CCRL, Chess.com, or Lichess, and no such submission is
-claimed here. The outside-scale number remains the Stockfish `UCI_Elo`
-crossover above, not a suite percentage.
+`evals_last.json` can go on this Hub repo. It cannot go to CCRL, Chess.com, or
+Lichess, and none of those submissions happened. The number I would quote for
+strength is still the Stockfish `UCI_Elo` crossover above.
 
-Measured on this machine at 20,000 nodes a move (not a time control, not CCRL):
+Measured here at 20,000 nodes a move (same budget as the gauntlet, not a clock):
 
 | Suite | Hit-rate |
 |---|---|
@@ -326,15 +324,10 @@ Measured on this machine at 20,000 nodes a move (not a time control, not CCRL):
 | Eigenmann Rapid | 21/98 |
 | Arasan 2026 | 17/198 |
 
-The hard suites are supposed to be hard. 20k nodes is the same budget the
-gauntlet uses, which is why these numbers belong next to that number rather
-than in place of it.
-
-`tests/hf_evaluate.py` folds those EPD hits through Hugging Face `evaluate`'s
-`accuracy` metric, and — if `stockfish` is on `PATH` — the same metric on
-whether Sable and Stockfish pick the same move at the same node budget. That
-is a Hub library score, not a community leaderboard. Chess engines are not
-ranked on MTEB, GAIA, OpenVLM, Open ASR, or LLM-Perf.
+The hard ones are supposed to be hard. `tests/hf_evaluate.py` runs Hugging Face
+`evaluate.accuracy` on the bundled hits, and on whether Sable and Stockfish
+play the same move at that node budget. That is a library score. Chess engines
+are not on MTEB, GAIA, OpenVLM, Open ASR, or LLM-Perf.
 
 ### Older results, kept for the record
 

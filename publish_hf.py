@@ -51,6 +51,13 @@ for local, remote in [
     ("web/evals_last.json", "evals_last.json"),
     ("tests/hf_evaluate.py", "hf_evaluate.py"),
     ("web/hf_evaluate.json", "hf_evaluate.json"),
+    ("web/evals_summary.json", "evals_summary.json"),
+    ("tests/fetch_world_suites.py", "fetch_world_suites.py"),
+    ("tests/run_world_evals.sh", "run_world_evals.sh"),
+    ("tests/verify_net.py", "verify_net.py"),
+    ("prepare_hf.py", "prepare_hf.py"),
+    ("requirements-training.txt", "requirements-training.txt"),
+    ("LICENSE", "LICENSE"),
 ]:
     if not os.path.exists(local):
         print(f"  skip {local} (missing)")
