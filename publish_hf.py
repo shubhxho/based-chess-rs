@@ -49,6 +49,8 @@ for local, remote in [
     ("tests/suites/classic.epd", "suites/classic.epd"),
     ("tests/suites/strategic.epd", "suites/strategic.epd"),
     ("web/evals_last.json", "evals_last.json"),
+    ("tests/hf_evaluate.py", "hf_evaluate.py"),
+    ("web/hf_evaluate.json", "hf_evaluate.json"),
 ]:
     if not os.path.exists(local):
         print(f"  skip {local} (missing)")

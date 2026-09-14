@@ -1,0 +1,98 @@
+{
+  "task": "chess-epd-bestmove",
+  "note": "Hugging Face Evaluate accuracy over EPD hits and optional Stockfish move agreement. Not a Hub community leaderboard. Not Elo.",
+  "evaluate_version": "0.4.6",
+  "engine": "/Users/shubh/Documents/based-chess-rs/target/release/sable",
+  "limit": "nodes 20000",
+  "n": 53,
+  "epd": {
+    "solved": 43,
+    "total": 53,
+    "accuracy": 0.8113207547169812,
+    "library": "evaluate",
+    "metric": "accuracy"
+  },
+  "stockfish": {
+    "bin": "/opt/homebrew/bin/stockfish",
+    "agree": 41,
+    "total": 53,
+    "accuracy": 0.7735849056603774,
+    "library": "evaluate",
+    "metric": "accuracy"
+  },
+  "seconds": 13.61,
+  "disagreements": [
+    {
+      "id": "italian.main",
+      "sable": "e1g1",
+      "sf": "d2d4",
+      "agree": false
+    },
+    {
+      "id": "trade.rooks",
+      "sable": "d1d8",
+      "sf": "h1e1",
+      "agree": false
+    },
+    {
+      "id": "win.queen-trade",
+      "sable": "f3d5",
+      "sf": "c4d5",
+      "agree": false
+    },
+    {
+      "id": "open.reply",
+      "sable": "b8c6",
+      "sf": "c7c5",
+      "agree": false
+    },
+    {
+      "id": "take.a8-rook",
+      "sable": "h2h3",
+      "sf": "f1e1",
+      "agree": false
+    },
+    {
+      "id": "queen-or-back",
+      "sable": "h2h3",
+      "sf": "g2g3",
+      "agree": false
+    },
+    {
+      "id": "kq.am-stalemate",
+      "sable": "f7d7",
+      "sf": "f7f6",
+      "agree": false
+    },
+    {
+      "id": "ruy-or-italian",
+      "sable": "b1c3",
+      "sf": "f1b5",
+      "agree": false
+    },
+    {
+      "id": "qgd.setup",
+      "sable": "b1c3",
+      "sf": "e2e3",
+      "agree": false
+    },
+    {
+      "id": "kp.shoulder",
+      "sable": "d3e3",
+      "sf": "d3c3",
+      "agree": false
+    },
+    {
+      "id": "kp.space",
+      "sable": "e4d4",
+      "sf": "e2e3",
+      "agree": false
+    },
+    {
+      "id": "kp.king-in",
+      "sable": "e1d2",
+      "sf": "e1f2",
+      "agree": false
+    }
+  ]
+}

@@ -330,6 +330,12 @@ The hard suites are supposed to be hard. 20k nodes is the same budget the
 gauntlet uses, which is why these numbers belong next to that number rather
 than in place of it.
 
+`tests/hf_evaluate.py` folds those EPD hits through Hugging Face `evaluate`'s
+`accuracy` metric, and — if `stockfish` is on `PATH` — the same metric on
+whether Sable and Stockfish pick the same move at the same node budget. That
+is a Hub library score, not a community leaderboard. Chess engines are not
+ranked on MTEB, GAIA, OpenVLM, Open ASR, or LLM-Perf.
+
 ### Older results, kept for the record
 
 These decided the *shape* of the network and are not measurements of what ships

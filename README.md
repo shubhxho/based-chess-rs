@@ -878,6 +878,7 @@ tests/           perft suites, the python-chess oracle, inference verification
 tests/paircmp.sh paired A/B timing -- the only honest way to read a change here
 tests/calibrate.py  rating anchor against Stockfish (needs it on PATH)
 tests/epd_eval.py   EPD bm/am/dm hit-rate (not Elo)
+tests/hf_evaluate.py  Hugging Face Evaluate accuracy + Stockfish agreement
 tests/run_world_evals.sh  bundled suites; FETCH=1 for remote caches
 .github/         CI: fmt, clippy -D warnings, tests, perft, size budget
 ```
