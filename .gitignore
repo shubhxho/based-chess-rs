@@ -21,3 +21,6 @@ net-*-candidate.bin
 net-candidate.bin
 net.bin.ship
 *.bak*
+/tests/suites/cache/
+# Remote EPD suites (GPL and other upstream licenses). Fetch, do not vendor.
+/tests/suites/cache/

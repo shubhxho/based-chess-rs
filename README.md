@@ -626,6 +626,26 @@ every correctness claim below is checked against something I didn't write.
 | Randomised positions, depth 4 and depth 5 | 119/119 exact at both |
 | Rust NEON inference vs NumPy reference | 80/80 identical |
 | Insufficient material evaluates to exactly 0 | K vs K, K+N vs K |
+| Bundled EPD (`tests/suites/classic.epd`) | tactical hit-rate; not Elo |
+
+## Position suites
+
+The table above is perft: the tree size is known, so a miss is a bug. Positions
+where someone named a best move are a different kind of check.
+`tests/epd_eval.py` feeds the engine EPD (`bm` / `am` / `dm`) and counts whether
+search's `bestmove` matches. That is a tactical or strategic hit-rate, not Elo.
+A suite can look impressive while the engine still loses games, and the reverse.
+
+Two small files ship in the repo: `tests/suites/classic.epd` and
+`tests/suites/strategic.epd`. Wider public suites (mate checks, other engines'
+test sets) are not vendored; their licenses vary, and some of the well-known
+trees are GPL. `tests/run_world_evals.sh` runs the bundled files; `FETCH=1`
+downloads those remote caches into `tests/suites/cache/` and scores them too.
+
+`publish_hf.py` will upload `evals_last.json` (and the bundled suites) to the
+Hugging Face model repo if the files exist. Nothing here talks to CCRL,
+Chess.com, or Lichess. Those are other people's lists; you cannot submit a
+rating from this repository automatically, and this project has not.
 
 `bench 13` is bit-identical run to run, which makes it a proper refactoring
 guard. When I removed a redundant legality check on the transposition move, the
@@ -857,6 +877,8 @@ src/tests.rs     unit tests (cargo test)
 tests/           perft suites, the python-chess oracle, inference verification
 tests/paircmp.sh paired A/B timing -- the only honest way to read a change here
 tests/calibrate.py  rating anchor against Stockfish (needs it on PATH)
+tests/epd_eval.py   EPD bm/am/dm hit-rate (not Elo)
+tests/run_world_evals.sh  bundled suites; FETCH=1 for remote caches
 .github/         CI: fmt, clippy -D warnings, tests, perft, size budget
 ```
 

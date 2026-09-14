@@ -45,6 +45,10 @@ for local, remote in [
     # The card quotes an Elo anchored against Stockfish. Ship the harness that
     # produced it, so the claim can be checked rather than taken on trust.
     ("tests/calibrate.py", "calibrate.py"),
+    ("tests/epd_eval.py", "epd_eval.py"),
+    ("tests/suites/classic.epd", "suites/classic.epd"),
+    ("tests/suites/strategic.epd", "suites/strategic.epd"),
+    ("web/evals_last.json", "evals_last.json"),
 ]:
     if not os.path.exists(local):
         print(f"  skip {local} (missing)")

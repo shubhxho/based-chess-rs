@@ -23,6 +23,7 @@ echo "== classic perft"        && bash tests/perft_suite.sh
 echo "== oracle perft"         && $PY tests/perft_oracle.py | tail -1
 echo "== randomised perft"     && $PY tests/perft_fuzz.py   | tail -1
 echo "== network inference"    && $PY tests/verify_net.py   | tail -1
+echo "== classic EPD"          && $PY tests/epd_eval.py ./target/release/sable tests/suites/classic.epd --limit "nodes 8000" --workers 2 | tail -8
 
 echo "== bench (must be bit-identical run to run, with or without a trailing quit)"
 printf 'bench 13\n' | ./target/release/sable | tail -3

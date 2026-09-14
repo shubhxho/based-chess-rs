@@ -302,6 +302,34 @@ slope being correct. This locates the engine on someone else's approximate scale
 rather than rating it, and it is not a CCRL or FIDE number.
 `tests/calibrate.py` reproduces all of it.
 
+### Position suites
+
+Hit-rate on EPD is not a rating. `tests/epd_eval.py` asks the engine for a
+`bestmove` in positions tagged `bm` / `am` / `dm`. The bundled
+`tests/suites/classic.epd` and `tests/suites/strategic.epd` are small enough to
+run locally; `tests/run_world_evals.sh` with `FETCH=1` pulls extra public
+suites into a gitignored cache because their licenses are not all MIT.
+
+`publish_hf.py` can put the last `evals_last.json` on this Hub repo. It cannot
+upload a result to CCRL, Chess.com, or Lichess, and no such submission is
+claimed here. The outside-scale number remains the Stockfish `UCI_Elo`
+crossover above, not a suite percentage.
+
+Measured on this machine at 20,000 nodes a move (not a time control, not CCRL):
+
+| Suite | Hit-rate |
+|---|---|
+| bundled classic | 29/35 |
+| bundled strategic | 14/18 |
+| Win At Chess (`wacnew.epd`, cached) | 181/296 |
+| BT2630 | 7/30 |
+| Eigenmann Rapid | 21/98 |
+| Arasan 2026 | 17/198 |
+
+The hard suites are supposed to be hard. 20k nodes is the same budget the
+gauntlet uses, which is why these numbers belong next to that number rather
+than in place of it.
+
 ### Older results, kept for the record
 
 These decided the *shape* of the network and are not measurements of what ships

@@ -1,0 +1,20 @@
+# Quieter positions with a small set of reasonable best moves.
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1; bm e4 d4 Nf3 c4; id "start.normal";
+rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2; bm Nf3 Nc3 d4 Bc4; id "open.develop";
+r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3; bm Bb5 d4 Nc3 Bc4; id "ruy-or-italian";
+rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4; bm O-O d3 c3 Nc3; id "giuoco";
+rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4; bm Nc3 e3 g3 cxd5; id "qgd.setup";
+rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2; bm Nf3 Nc3 c3 d4; id "sicilian.meet";
+rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2; bm d4 Nf3 Nc3 d3; id "french.meet";
+rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2; bm c4 Nf3 e3 Bf4 Nc3; id "qp.closed";
+rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3; bm e5 Nc3 Bd3 exd5 Nd2; id "caro";
+rnbq1rk1/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w - - 0 5; bm d3 c3 Nc3 d4; id "both-castled";
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2; bm exd5 e5; id "scandi-or-advance";
+rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2; bm exd4; id "center.take";
+2r3k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1; bm Rxc8; id "trade.only-rook";
+r4rk1/ppp2ppp/2n5/3p4/3P4/2N5/PPP2PPP/R4RK1 w - - 0 1; bm Nb5 Ne2 Rac1 Rfc1 Nb1 Na4; id "even.rooks";
+6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1; bm Ra8 Ra7; id "rook.seventh-or-back";
+rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPPPPPP/R1BQKBNR w KQkq - 0 3; bm Nxd5; id "center-queen.take";
+8/8/8/3k4/8/3K4/3P4/8 w - - 0 1; bm Kc3 Ke3 Kc2 Ke2; id "kp.shoulder";
+8/8/4k3/8/4K3/8/4P3/8 w - - 0 1; bm e3 Kd3 Kf3; id "kp.space";
+4k3/8/8/8/8/8/4P3/4K3 w - - 0 1; bm Kd2 Kf2 e4 e3; id "kp.king-in";

@@ -63,6 +63,11 @@ jobs:
           echo "$out" | grep -q '^readyok$'
           echo "$out" | grep -qE '^bestmove [a-h][1-8][a-h][1-8]'
 
+      - name: Classic EPD battery
+        run: |
+          python3 -m pip install chess
+          python3 tests/epd_eval.py ./target/release/sable tests/suites/classic.epd --limit "nodes 8000" --workers 2 --out web/evals_ci.json
+
       - name: Bulk input survives the pipe
         # A regression test for a specific bug: the input buffer used to drop
         # everything it held whenever it filled, so feeding more lines than the

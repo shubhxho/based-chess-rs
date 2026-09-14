@@ -177,6 +177,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, b"{}")
             with open(path, "rb") as f:
                 self._send(200, f.read(), "application/json")
+        elif self.path == "/evals_last.json":
+            path = os.path.join(ROOT, "evals_last.json")
+            if not os.path.isfile(path):
+                return self._send(200, b"{}")
+            with open(path, "rb") as f:
+                self._send(200, f.read(), "application/json")
         else:
             self._send(404, b"{}")
 
